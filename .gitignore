@@ -16,6 +16,7 @@ server/data/*.db
 server/data/*.db-shm
 server/data/*.db-wal
 server/data/*.log
+data/
 
 # ── 时间戳备份：已重建为 main 上的历史提交，git 接管后不再入库 ──
 # 原始 .bak.* 文件保留在磁盘上，未删除
