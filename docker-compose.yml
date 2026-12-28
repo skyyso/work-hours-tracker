@@ -1,0 +1,18 @@
+services:
+  work-hours-tracker:
+    build: .
+    image: work-hours-tracker:latest
+    container_name: work-hours-tracker
+    restart: unless-stopped
+    ports:
+      - "${PORT:-9523}:${PORT:-9523}"
+    environment:
+      PORT: "${PORT:-9523}"
+      HOST: "0.0.0.0"
+      DB_PATH: "/app/server/data/work-hours.db"
+      STATIC_DIR: "/app"
+      ACCESS_LOG: "/app/server/data/access.log"
+      ALLOW_REGISTER: "${ALLOW_REGISTER:-0}"
+      # MCP_AUTH_TOKEN: "${MCP_AUTH_TOKEN:-}"
+    volumes:
+      - ./data:/app/server/data
